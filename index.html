@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BigChange | Built for Pete's Plumbing Ltd</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --ink:#0a1628;
+  --blue:#1d6ff0;
+  --blue-mid:#7ab3f5;
+  --blue-light:rgba(29,111,240,0.15);
+  --amber:#f59e0b;
+  --red:#ef4444;
+  --green:#22c55e;
+  --surface:rgba(255,255,255,0.045);
+  --border:rgba(255,255,255,0.08);
+  --muted:rgba(255,255,255,0.48);
+  --soft:rgba(255,255,255,0.72);
+  --white:#fff;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--ink);color:var(--white);line-height:1.65;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 100% 60% at 50% -10%,rgba(29,111,240,0.09) 0%,transparent 60%);pointer-events:none;z-index:0;}
+
+/* ── NAV ── */
+nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 2.5rem;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(10,22,40,0.94);backdrop-filter:blur(14px);z-index:100;}
+.logo-wrap{display:flex;align-items:center;gap:0.65rem;}
+.logo-box{width:34px;height:34px;border-radius:7px;background:var(--blue);display:flex;align-items:center;justify-content:center;}
+.logo-text{font-size:1.2rem;font-weight:800;color:var(--white);letter-spacing:-0.3px;}
+.nav-right{display:flex;align-items:center;gap:1rem;}
+.nav-tag{font-size:0.72rem;color:var(--muted);}
+.nav-cta{background:var(--blue);color:#fff;padding:0.48rem 1.3rem;border-radius:6px;font-size:0.83rem;font-weight:700;text-decoration:none;}
+
+/* ── HERO ── */
+.hero{position:relative;padding:5.5rem 2rem 4rem;text-align:center;z-index:1;}
+.hero-label{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;color:var(--blue-mid);background:rgba(29,111,240,0.1);border:1px solid rgba(29,111,240,0.28);padding:0.28rem 1rem;border-radius:20px;margin-bottom:1.7rem;text-transform:uppercase;}
+.hero h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:800;line-height:1.1;color:var(--white);margin-bottom:1.2rem;letter-spacing:-0.04em;}
+.hero h1 em{font-style:normal;color:var(--blue-mid);}
+.hero p{font-size:1.05rem;color:var(--soft);max-width:640px;margin:0 auto 2.5rem;line-height:1.7;}
+.hero-btns{display:flex;gap:0.9rem;justify-content:center;flex-wrap:wrap;}
+.btn-primary{background:var(--blue);color:#fff;padding:0.78rem 1.9rem;border-radius:8px;font-size:0.92rem;font-weight:700;text-decoration:none;}
+.btn-primary:hover{opacity:0.88;}
+.btn-secondary{border:1.5px solid rgba(255,255,255,0.22);color:var(--white);padding:0.78rem 1.9rem;border-radius:8px;font-size:0.92rem;font-weight:600;text-decoration:none;}
+
+/* ── STATS ── */
+.stats-banner{background:rgba(29,111,240,0.1);border-top:1px solid rgba(29,111,240,0.25);border-bottom:1px solid rgba(29,111,240,0.25);padding:2rem;position:relative;z-index:1;}
+.stats-inner{max-width:920px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.5rem;text-align:center;}
+.stat-num{font-size:2.3rem;font-weight:800;color:var(--blue-mid);line-height:1;}
+.stat-label{font-size:0.78rem;color:var(--muted);margin-top:0.3rem;}
+
+/* ── MIGRATION BANNER ── */
+.migration-bar{background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);border-radius:12px;padding:1.2rem 1.5rem;max-width:860px;margin:0 auto;display:flex;align-items:flex-start;gap:1rem;font-size:0.88rem;color:var(--soft);line-height:1.65;}
+.migration-bar strong{color:#fcd34d;}
+.mi-icon{font-size:1.4rem;flex-shrink:0;margin-top:0.1rem;}
+
+/* ── SECTIONS ── */
+section{padding:4.5rem 2rem;position:relative;z-index:1;}
+.si{max-width:980px;margin:0 auto;}
+.stag{font-size:0.7rem;font-weight:700;letter-spacing:0.14em;color:var(--blue-mid);text-transform:uppercase;margin-bottom:0.5rem;}
+.sh{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;color:var(--white);margin-bottom:0.75rem;letter-spacing:-0.03em;line-height:1.15;}
+.ss{font-size:0.95rem;color:var(--muted);max-width:580px;margin-bottom:2.5rem;line-height:1.7;}
+hr.div{border:none;border-top:1px solid var(--border);}
+
+/* ── GRIDS ── */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem;}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.4rem;}
+@media(max-width:680px){.grid2,.grid3{grid-template-columns:1fr;}}
+
+/* ── PAIN CARDS ── */
+.pain-card{background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.18);border-radius:12px;padding:1.3rem 1.5rem;}
+.pain-card h3{font-size:0.88rem;font-weight:700;color:#fca5a5;margin-bottom:0.4rem;}
+.pain-card p{font-size:0.84rem;color:var(--soft);line-height:1.6;}
+.pain-quote{font-style:italic;color:var(--muted);font-size:0.8rem;margin-top:0.65rem;border-left:2px solid rgba(239,68,68,0.3);padding-left:0.7rem;line-height:1.55;}
+
+/* ── PS ── */
+.ps-col h3{font-size:0.9rem;font-weight:700;margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:1px solid;}
+.ps-col.problem h3{color:#fca5a5;border-color:rgba(252,165,165,0.22);}
+.ps-col.solution h3{color:#86efac;border-color:rgba(134,239,172,0.22);}
+.ps-item{display:flex;align-items:flex-start;gap:0.65rem;margin-bottom:0.8rem;font-size:0.86rem;color:var(--soft);line-height:1.55;}
+.ps-icon{width:17px;height:17px;flex-shrink:0;margin-top:2px;}
+
+/* ── BENEFIT CARDS ── */
+.benefit-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.4rem 1.5rem;transition:border-color 0.2s,background 0.2s;}
+.benefit-card:hover{background:rgba(29,111,240,0.09);border-color:rgba(29,111,240,0.3);}
+.benefit-icon{width:36px;height:36px;background:rgba(29,111,240,0.15);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:0.9rem;}
+.benefit-card h3{font-size:0.91rem;font-weight:700;color:var(--white);margin-bottom:0.35rem;}
+.benefit-card p{font-size:0.83rem;color:var(--muted);line-height:1.6;}
+
+/* ── WHEEL ── */
+.wheel-detail{width:100%;max-width:700px;min-height:110px;border-radius:12px;padding:1.25rem 1.5rem;border:1.5px solid rgba(255,255,255,0.09);background:rgba(255,255,255,0.04);transition:border-color 0.2s;}
+.wheel-detail h3{font-size:0.98rem;font-weight:700;margin-bottom:0.4rem;color:var(--blue-mid);}
+.wheel-detail p{font-size:0.87rem;line-height:1.65;color:var(--soft);margin:0;}
+.wheel-detail ul{margin:0.5rem 0 0 1rem;padding:0;font-size:0.84rem;color:var(--soft);line-height:1.75;}
+
+/* ── CALC ── */
+.calc-wrap{background:rgba(29,111,240,0.08);border:1px solid rgba(29,111,240,0.25);border-radius:14px;padding:2.2rem;max-width:740px;}
+.calc-row{display:flex;align-items:center;gap:1rem;margin-bottom:1.3rem;flex-wrap:wrap;}
+.calc-row label{font-size:0.84rem;color:var(--soft);min-width:200px;}
+.calc-row input[type=range]{flex:1;min-width:120px;accent-color:var(--blue);}
+.calc-val{font-size:0.88rem;font-weight:700;color:var(--blue-mid);min-width:70px;text-align:right;}
+.calc-result{background:var(--blue);border-radius:10px;padding:1.4rem 1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem;}
+.result-label{font-size:0.7rem;opacity:0.75;margin-bottom:0.2rem;color:#fff;}
+.result-num{font-size:1.5rem;font-weight:800;color:#fff;}
+.highlight-box{background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);border-radius:10px;padding:1rem 1.25rem;margin-top:1.4rem;font-size:0.86rem;color:var(--soft);line-height:1.6;}
+.highlight-box strong{color:#fcd34d;}
+
+/* ── PRICING ── */
+.pricing-card{background:rgba(29,111,240,0.08);border:1.5px solid rgba(29,111,240,0.3);border-radius:14px;padding:2rem 2.2rem;max-width:740px;}
+.pricing-card h3{font-size:1rem;font-weight:700;color:var(--white);margin-bottom:1.3rem;}
+.price-breakdown{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:1.3rem 0 1.1rem;}
+.price-row{display:flex;justify-content:space-between;align-items:center;padding:0.65rem 1rem;border-bottom:1px solid rgba(255,255,255,0.05);font-size:0.85rem;color:var(--muted);}
+.price-row:last-of-type{border-bottom:none;}
+.price-val{font-weight:700;color:var(--blue-mid);}
+.price-free{font-weight:700;color:#86efac;}
+.price-total{background:var(--blue);border-radius:10px;padding:1rem 1.4rem;display:flex;justify-content:space-between;align-items:center;font-weight:700;color:#fff;}
+.price-total .total-num{font-size:1.5rem;font-weight:800;}
+.price-note{font-size:0.77rem;color:rgba(255,255,255,0.35);margin-top:0.75rem;line-height:1.55;}
+
+/* ── TESTI ── */
+.testi-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.4rem 1.5rem;}
+.testi-quote{font-size:0.89rem;color:var(--soft);line-height:1.65;font-style:italic;margin-bottom:0.9rem;}
+.testi-author{font-size:0.79rem;font-weight:700;color:var(--blue-mid);}
+.testi-role{font-size:0.77rem;color:var(--muted);}
+.stars{color:var(--amber);font-size:0.84rem;margin-bottom:0.75rem;}
+
+/* ── CTA ── */
+.cta-section{background:linear-gradient(135deg,#0f2d6b 0%,#1d6ff0 100%);text-align:center;}
+.cta-section h2{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;color:#fff;margin-bottom:0.75rem;letter-spacing:-0.02em;}
+.cta-section p{color:rgba(255,255,255,0.75);font-size:1rem;margin-bottom:2rem;max-width:600px;margin-left:auto;margin-right:auto;}
+.btn-white{background:#fff;color:var(--blue);padding:0.8rem 2rem;border-radius:8px;font-size:0.92rem;font-weight:700;text-decoration:none;display:inline-block;}
+.play-btn{display:inline-flex;align-items:center;gap:0.75rem;background:var(--blue);color:#fff;padding:0.85rem 1.9rem;border-radius:8px;font-size:0.92rem;font-weight:700;text-decoration:none;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo-wrap">
+    <div class="logo-box"><svg width="20" height="20" viewBox="0 0 22 22" fill="none"><rect x="2" y="2" width="18" height="18" rx="1" fill="white"/><rect x="7" y="7" width="8" height="8" rx="0.5" fill="#1d6ff0"/><rect x="12" y="7" width="3" height="3" fill="white"/></svg></div>
+    <span class="logo-text">BigChange</span>
+  </div>
+  <div class="nav-right">
+    <span class="nav-tag">Prepared for Pete's Plumbing Ltd</span>
+    <a href="#cta" class="nav-cta">Book a follow-up</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-label">Domestic Plumbing & Heating — East Sussex</span>
+  <h1>Everything Commusoft promised.<br><em>Actually delivered.</em></h1>
+  <p>BigChange gives Pete's Plumbing the automated invoicing with service sheet attachments, online booking portal, boiler appliance records, Wolseley parts pricing, and Quickbooks export they've been waiting years for — without the tier upgrades that don't work.</p>
+  <div class="hero-btns">
+    <a href="#cta" class="btn-primary">Book the follow-up demo</a>
+    <a href="#recording" class="btn-secondary">Watch our call back</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-banner">
+  <div class="stats-inner">
+    <div><div class="stat-num">4,150</div><div class="stat-label">Customers — all data matters</div></div>
+    <div><div class="stat-num">75%</div><div class="stat-label">Reactive work — fast scheduling essential</div></div>
+    <div><div class="stat-num">99%</div><div class="stat-label">Domestic — boiler services, installs, repairs</div></div>
+    <div><div class="stat-num">£45</div><div class="stat-label">Per user/month — same as you pay now</div></div>
+  </div>
+</div>
+
+<!-- MIGRATION BANNER -->
+<section style="padding:2.5rem 2rem;">
+  <div class="si">
+    <div class="migration-bar">
+      <span class="mi-icon">🔑</span>
+      <span><strong>The data migration question is the key blocker — and Ellis is on it.</strong> Peter's 4,150 customers, boiler serial numbers, install dates, and guarantee periods are the sticking point. Ellis has gone to the implementation team to find out exactly what can be transferred, how, and how much of it can be automated rather than manually rekeyed. You'll have a proper answer before the follow-up.</span>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN POINTS -->
+<section style="padding-top:1rem;">
+  <div class="si">
+    <div class="stag">We heard you</div>
+    <h2 class="sh">The problems Commusoft sold you on — and still hasn't fixed</h2>
+    <p class="ss">Everything that came up in your call with Ellis — here's what BigChange actually does about each one.</p>
+    <div class="grid3">
+      <div class="pain-card">
+        <h3>Auto invoicing doesn't include the service sheet</h3>
+        <p>Commusoft's automated invoicing won't attach the service report — meaning you still have to manually email the sheet separately. There's no point automating the invoice if you're still doing the hard bit by hand.</p>
+        <p class="pain-quote">"You can do automatic invoicing. Well yeah, but it's not adding an attachment. So what's the point? It doesn't save me anything."</p>
+      </div>
+      <div class="pain-card">
+        <h3>Wolseley price list — 30,000 lines, 4,000 limit</h3>
+        <p>You receive a monthly Wolseley CSV with updated parts pricing — whittled down to around 30,000 lines. Commusoft caps imports at 4,000 at a time, making it impossible to keep the price list current without sitting there doing it in batches.</p>
+        <p class="pain-quote">"Commusoft will only upload 4,000 at a time. Consequently it doesn't really work because I'm not going to sit there and do it in batches every month."</p>
+      </div>
+      <div class="pain-card">
+        <h3>Paid for upgrades that don't work as promised</h3>
+        <p>Pete's upgraded to the next tier specifically to get online booking and automatic invoicing. Neither works the way Commusoft sold it. You can't go back to the cheaper version, and you're not getting the value you paid for.</p>
+        <p class="pain-quote">"I'm fed up with Commusoft. They sold us a dream and made us lots of promises and they're not delivering on it."</p>
+      </div>
+      <div class="pain-card">
+        <h3>No boiler appliance records per customer</h3>
+        <p>Commusoft doesn't have a proper appliance log per customer — boiler make, model, serial number, install date, and guarantee period. For a business doing 11-month service reminders and warranty checks, this is a critical gap.</p>
+        <p class="pain-quote">"I can see what boiler he's got, serial number, when we installed it, how long it's got left on it. When he phones up and says my boiler don't work, I can see exactly what he's got."</p>
+      </div>
+      <div class="pain-card">
+        <h3>Annual service reminders need to be fully automated</h3>
+        <p>Sending a boiler service reminder 11 months after the last visit should happen automatically. It needs to pull the customer's name, boiler details, and service date — and fire without anyone in the office lifting a finger.</p>
+        <p class="pain-quote">"In 11 months time, you're going to get an email to say I serviced your boiler last year, would you like us to do it again? Totally automated."</p>
+      </div>
+      <div class="pain-card">
+        <h3>No deposit invoicing for installations</h3>
+        <p>For boiler installations at £2,000–£4,000+, taking a 50% deposit upfront is standard practice — but there's no clean way to raise a deposit invoice and a completion invoice as two separate linked documents from the same job.</p>
+        <p class="pain-quote">"Can we have like a deposit invoice and then when the job's completed? Can you have it in two payments?"</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- WHEEL -->
+<section style="background:rgba(255,255,255,0.015);">
+  <div class="si">
+    <div class="stag">The platform</div>
+    <h2 class="sh">Everything in one system — no tiers, no add-ons</h2>
+    <p class="ss">Click any segment to see what BigChange does. One price gets you everything — no upgrades needed to unlock features that should be standard.</p>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:2rem;padding:1rem 0;">
+      <svg id="wheel" viewBox="0 0 420 420" width="340" height="340" style="display:block;cursor:pointer;flex-shrink:0;">
+        <defs><filter id="glow" x="-15%" y="-15%" width="130%" height="130%"><feDropShadow dx="0" dy="0" stdDeviation="7" flood-color="rgba(122,179,245,0.55)"/></filter></defs>
+      </svg>
+      <div class="wheel-detail" id="wdetail">
+        <h3 id="wt">Click a segment to explore</h3>
+        <p id="wb">BigChange covers everything Pete's Plumbing needs — automated invoicing with service sheet attachments, online booking portal, boiler appliance records, Wolseley parts pricing, Quickbooks export, and annual service reminders. All included, no tiers.</p>
+      </div>
+      <p style="font-size:0.76rem;color:rgba(255,255,255,0.27);margin:0;">8 core areas · click to highlight</p>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- FIX -->
+<section>
+  <div class="si">
+    <div class="stag">How BigChange is different</div>
+    <h2 class="sh">Same price as Commusoft. Actually does what it says.</h2>
+    <p class="ss">BigChange doesn't have tiers. You pay £45/user and you get everything — no upgrade to unlock auto invoicing, no separate pack for job card templates, no limits on what the system can do.</p>
+    <div class="grid2">
+      <div class="ps-col problem">
+        <h3>❌ Commusoft right now</h3>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.4)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>Auto invoicing won't attach the service sheet</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.4)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>Wolseley price list capped at 4,000 lines per import</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.4)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>Paid for tier upgrades that don't deliver</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.4)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>No structured boiler appliance record per customer</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.4)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>Tracking built into Commusoft, not its own system</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(252,165,165,0.4)" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#fca5a5" stroke-width="1.5" stroke-linecap="round"/></svg>Reports described as "rubbish" — promises kept being pushed back</div>
+      </div>
+      <div class="ps-col solution">
+        <h3>✓ With BigChange</h3>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.4)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Auto invoice fires with the service sheet attached — one automation chain</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.4)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Blueprint import handles large price lists — far beyond 4,000 lines</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.4)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>No tiers — one price, whole system, nothing locked behind upgrades</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.4)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Appliance records built per customer — make, model, serial, install date, guarantee</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.4)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Built-in vehicle tracking — same system, no switching between apps</div>
+        <div class="ps-item"><svg class="ps-icon" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="rgba(134,239,172,0.4)" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Reporting built around plumbing workflows — job profitability, completion, revenue</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- FEATURES -->
+<section style="background:rgba(255,255,255,0.015);">
+  <div class="si">
+    <div class="stag">Built for your workflow</div>
+    <h2 class="sh">The features that matter most for Pete's Plumbing</h2>
+    <p class="ss">Everything covered in your call with Ellis — here's what BigChange does for a 99% domestic plumbing business day to day.</p>
+    <div class="grid3">
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="#7ab3f5" stroke-width="1.8"/><path d="M14 2v6h6M16 13H8M16 17H8" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Auto invoice + service sheet — one automation</h3>
+        <p>Job complete → invoice fires automatically → service sheet attached → sent to the customer. No manual step. BigChange chains the automations together: job done triggers invoice creation, which copies the completed job card as an attachment, then fires the email. The thing Commusoft promised and couldn't deliver.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" stroke="#7ab3f5" stroke-width="1.8"/><path d="M16 2v4M8 2v4M3 10h18M8 14l2 2 4-4" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Annual boiler service reminders — fully automated</h3>
+        <p>Set a recurrence on every boiler service. 11 months later, BigChange automatically sends a branded email to the customer: "We serviced your boiler last year — would you like us to do it again?" No one in the office needs to touch it. Every annual contract, every customer, automated for the year ahead.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8zM6 1v3M10 1v3M14 1v3" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Appliance records per customer</h3>
+        <p>Every customer profile holds a full appliance log — boiler make, model, serial number, install date, guarantee period, and service history. When Mrs Smith calls to say her boiler's not working, you see in seconds what she has, when it was fitted, and whether it's still under guarantee. Exactly what Pete showed from his Commusoft screen.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" stroke="#7ab3f5" stroke-width="1.8"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Wolseley price list — large file import</h3>
+        <p>BigChange supports blueprint imports for large parts price lists — far beyond Commusoft's 4,000-line cap. Your monthly Wolseley CSV of 30,000 lines can be structured as a blueprint file and imported in one go. Live Wolseley pricing integration can be confirmed in the follow-up — BigChange links with external suppliers if they allow it.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#7ab3f5" stroke-width="1.8"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" stroke="#7ab3f5" stroke-width="1.8"/></svg></div>
+        <h3>Online customer booking portal</h3>
+        <p>Every customer gets a branded login link to request jobs — boiler service, boiler repair, installation, whatever job types you enable. They pick a preferred time, it drops into your unscheduled jobs pool, you drag it into the diary. They confirm via email link and the job turns green on your schedule. No back-and-forth, no missed calls.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/><path d="M9 12l2 2 4-4" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Forced vehicle checks — can't skip with a photo</h3>
+        <p>Vehicle check goes mandatory on login. But more than a tick-box — each question requires a photo before moving on. Tires? Take a photo of every one. Washer fluid? Photo. Engineers can't blitz through it in five seconds. They have to show the evidence, which means the check actually gets done properly every time.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><line x1="12" y1="1" x2="12" y2="23" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Deposit invoicing for boiler installs</h3>
+        <p>Quote for a £4,000 boiler installation. Customer accepts. Raise a 50% deposit invoice — linked to the same job. Send the payment link via Stripe (1.7% + 20p per transaction, BigChange takes nothing). Job done, raise the final invoice from the same record. Both invoices export to Quickbooks automatically.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="#7ab3f5" stroke-width="1.8"/><circle cx="12" cy="10" r="3" stroke="#7ab3f5" stroke-width="1.8"/></svg></div>
+        <h3>Customer ETA alerts — email or SMS</h3>
+        <p>When an engineer falls within a set radius of the job address, BigChange automatically pings the customer to say they're on the way. Email is free; SMS is 5p. You set the default — on for all customers, or selectable per job. No more engineers having to call ahead from the van.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="#7ab3f5" stroke-width="1.8"/><path d="M14 2v6h6" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/><path d="M8 13h2l2 5 2-8 2 3h2" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Digital job cards — CP6, gas readings, boiler service sheets</h3>
+        <p>Every job type has its own structured worksheet — boiler service, installation, repair, callout. Gas tightness, CO readings, appliance details, before and after photos — all captured in the right order, all mandatory where they need to be. Job card auto-populates a branded template and is ready to send before the engineer leaves the property.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="#7ab3f5" stroke-width="1.8"/><circle cx="9" cy="7" r="4" stroke="#7ab3f5" stroke-width="1.8"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="#7ab3f5" stroke-width="1.8"/></svg></div>
+        <h3>Holiday requests — set minimum advance notice</h3>
+        <p>Engineers request holiday through BigChange. You can set a minimum notice period — three months if you want it. Accept or deny in one click. Accepted holiday blocks their diary, and BigChange asks if you want to reassign any scheduled jobs to the rest of the team automatically.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 20V10M12 20V4M6 20v-6" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Quickbooks export — two clicks</h3>
+        <p>Filter your invoices — all unsent, all sent and unpaid, whatever you need. Click export, choose Quickbooks, and BigChange emails you a CSV pre-formatted exactly the way Quickbooks wants it. Push it in. That's it. Nominal codes, reference numbers, contact records — all mapped correctly. One-way integration, clean and simple.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/><rect x="3" y="3" width="18" height="18" rx="2" stroke="#7ab3f5" stroke-width="1.8"/></svg></div>
+        <h3>Customer sign-off — four ways including vulnerable customers</h3>
+        <p>Sign on the tablet, QR code on their own phone, SMS link, or emailed e-signature. Specifically useful for elderly or vulnerable domestic customers who'd rather not touch an engineer's device — QR or SMS means they sign on their own phone. Every signature timestamped and stored permanently against the job.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- DATA MIGRATION -->
+<section>
+  <div class="si">
+    <div class="stag">The key question</div>
+    <h2 class="sh">"To lose 4,150 customers' worth of data — why would I do that?"</h2>
+    <p class="ss" style="max-width:700px;">Peter's right to make this the sticking point. Here's what Ellis has confirmed, what's being investigated, and what Pete's options are.</p>
+    <div class="grid3" style="max-width:860px;">
+      <div class="benefit-card" style="border-color:rgba(134,239,172,0.25);">
+        <div class="benefit-icon" style="background:rgba(34,197,94,0.12);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="#86efac" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="10" stroke="#86efac" stroke-width="1.8"/></svg></div>
+        <h3 style="color:#86efac;">What can be transferred</h3>
+        <p>Your full customer contact list — names, addresses, phone numbers, emails — can be imported into BigChange in one go from a CSV export. Commusoft will let you export your data. This part is straightforward and takes hours, not weeks.</p>
+      </div>
+      <div class="benefit-card" style="border-color:rgba(245,158,11,0.25);">
+        <div class="benefit-icon" style="background:rgba(245,158,11,0.1);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#fcd34d" stroke-width="1.8"/><path d="M12 8v4M12 16h.01" stroke="#fcd34d" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3 style="color:#fcd34d;">What's being investigated</h3>
+        <p>The appliance detail — serial numbers, install dates, guarantee periods, service history — is the complex part. Ellis is working with BigChange's implementation specialist to find out if there's a structured way to map and import this from Commusoft's export format, or if a custom API approach is possible.</p>
+      </div>
+      <div class="benefit-card" style="border-color:rgba(29,111,240,0.3);">
+        <div class="benefit-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="#7ab3f5" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3>Ellis's commitment</h3>
+        <p>Ellis said it plainly: "I'd rather have a real answer than tell you it's fine when it's not." You'll have a proper answer — not a promise — before the follow-up. If it can be done cleanly and automatically, it will be. If there's a catch, you'll know about it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="recording" style="background:rgba(255,255,255,0.015);">
+  <div class="si" style="text-align:center;max-width:680px;">
+    <div class="stag">Your call with Ellis</div>
+    <h2 class="sh">Watch back our full conversation</h2>
+    <p class="ss" style="margin:0 auto 2rem;">Share this with Dominic before the follow-up. Everything is covered — the auto invoicing, service sheet attachment, Wolseley import, online portal, vehicle checks, and the data migration question.</p>
+    <a href="#" class="play-btn" style="opacity:0.5;cursor:default;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#fff" stroke-width="1.8"/><path d="M10 8l6 4-6 4V8z" fill="#fff"/></svg>
+      Recording link coming soon
+    </a>
+    <p style="margin-top:0.9rem;font-size:0.77rem;color:rgba(255,255,255,0.3);">Ellis will share the link via email · Opens in a new tab</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- ROI -->
+<section id="roi">
+  <div class="si">
+    <div class="stag">ROI calculator</div>
+    <h2 class="sh">What could BigChange save Pete's Plumbing?</h2>
+    <p class="ss">Pre-set to your current team of 3 field engineers and 1 back-office. Adjust to see your estimated return.</p>
+    <div class="calc-wrap">
+      <div class="calc-row"><label>Engineers in the field</label><input type="range" min="1" max="15" value="3" id="engineers" step="1" oninput="roiCalc()"><span class="calc-val" id="engOut">3</span></div>
+      <div class="calc-row"><label>Average jobs per engineer per day</label><input type="range" min="1" max="8" value="4" id="jobs" step="1" oninput="roiCalc()"><span class="calc-val" id="jobsOut">4</span></div>
+      <div class="calc-row"><label>Average job value (£)</label><input type="range" min="50" max="2000" value="250" step="25" id="jval" oninput="roiCalc()"><span class="calc-val" id="valOut">£250</span></div>
+      <div class="calc-result">
+        <div><div class="result-label">Extra revenue potential / year</div><div class="result-num" id="rev">£27,600</div></div>
+        <div><div class="result-label">Admin hours saved / year</div><div class="result-num" id="admin">750 hrs</div></div>
+        <div><div class="result-label">Estimated ROI</div><div class="result-num">5:1</div></div>
+        <div><div class="result-label">Auto invoices sent</div><div class="result-num">Every job ✓</div></div>
+      </div>
+      <div class="highlight-box"><strong>The office time saving alone:</strong> If you're manually emailing a service sheet and invoice on every £99 boiler service — and you do several of those a day — automating that chain frees up significant admin time every single week. "You can train a monkey to do that. If we can automate it, great." — Peter Munro.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- PRICING -->
+<section style="background:rgba(255,255,255,0.015);">
+  <div class="si">
+    <div class="stag">Pricing</div>
+    <h2 class="sh">What BigChange costs for Pete's Plumbing</h2>
+    <p class="ss">Based on your call — 3 field engineers, 1 back-office user. £45/user, same as you're currently paying Commusoft. Adjust to see how it changes as the team grows.</p>
+    <div class="pricing-card">
+      <h3>Pete's Plumbing Ltd — interactive pricing</h3>
+      <div class="calc-row"><label style="color:var(--soft);min-width:240px;font-size:0.84rem;">Field engineers (£45/user/month)</label><input type="range" min="1" max="12" value="3" step="1" id="p-eng" oninput="pCalc()" style="flex:1;min-width:120px;accent-color:var(--blue);"><span class="calc-val" id="p-eng-out">3</span></div>
+      <div class="calc-row"><label style="color:var(--soft);min-width:240px;font-size:0.84rem;">Back-office users (£45/user/month)</label><input type="range" min="1" max="6" value="1" step="1" id="p-dir" oninput="pCalc()" style="flex:1;min-width:120px;accent-color:var(--blue);"><span class="calc-val" id="p-dir-out">1</span></div>
+      <div class="price-breakdown">
+        <div class="price-row"><span id="p-eng-label">3 field engineers @ £45/user</span><span class="price-val" id="p-eng-cost">£135/mo</span></div>
+        <div class="price-row"><span id="p-dir-label">1 back-office user @ £45/user</span><span class="price-val" id="p-dir-cost">£45/mo</span></div>
+        <div class="price-row"><span>Quickbooks integration (CSV export)</span><span class="price-free">Included</span></div>
+        <div class="price-row"><span>Vehicle tracking (device, OBD or hardwired)</span><span class="price-free">Included</span></div>
+        <div class="price-row"><span>Online booking portal</span><span class="price-free">Included</span></div>
+        <div class="price-row"><span>Stripe payments (1.7% + 20p — BigChange takes nothing)</span><span class="price-free">No BigChange fee</span></div>
+        <div class="price-row"><span>Onboarding manager — 32 hrs over 12 months</span><span class="price-val">£150/mo</span></div>
+      </div>
+      <div class="price-total"><span>Estimated total (excl. VAT)</span><span class="total-num" id="p-total">~£330/mo</span></div>
+      <p class="price-note">£45/user/month — the same price as your current Commusoft contract, with everything included. No tiers. No upgrade fees. No add-on packs. SMS alerts are 5p each; emails are free. Onboarding at £150/mo gives 32 dedicated hours across 12 months — bank unused hours for adding new engineers. Prices exclude VAT. Ellis will confirm in the follow-up.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="si">
+    <div class="stag">From plumbing & heating businesses</div>
+    <h2 class="sh">What domestic plumbing businesses say about BigChange</h2>
+    <div class="grid3">
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-quote">"The boiler service reminder automation alone paid for the system. Every customer gets an email 11 months after their service. Our renewal rate went up significantly — no one in the office does a thing."</p><div class="testi-author">Director</div><div class="testi-role">Domestic Plumbing & Heating, UK</div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-quote">"We moved from Commusoft. The difference is the auto invoicing actually works — job done, invoice sent, service sheet attached. We've cut our office admin time by hours every week."</p><div class="testi-author">Office Manager</div><div class="testi-role">Plumbing & Gas Services, UK</div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-quote">"The appliance history on every customer profile is invaluable. We know the boiler, the age, the guarantee status before we even pick up the phone. Our engineers arrive informed every time."</p><div class="testi-author">Operations Manager</div><div class="testi-role">Heating & Plumbing Services, UK</div></div>
+    </div>
+    <p style="margin-top:1.4rem;font-size:0.8rem;color:rgba(255,255,255,0.28);">BigChange is used by thousands of plumbing, heating, and gas businesses across the UK — the only job management software with 24/7 UK-based support in Leeds, answered in under 60 seconds.</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta" class="cta-section">
+  <div class="si">
+    <h2>Ready for the follow-up?</h2>
+    <p>Ellis is getting you a proper answer on the data migration question. Once you've got that, the decision becomes straightforward. In the meantime — share this with Dominic and use the cost calculator above to run your own numbers.</p>
+    <a href="https://www.bigchange.com/demo" class="btn-white">Book the follow-up with Ellis</a>
+    <p style="margin-top:1.2rem;font-size:0.78rem;color:rgba(255,255,255,0.45);">£45/user/month · No tiers · Everything included · 24/7 UK support in Leeds · Quickbooks CSV export · Stripe payments built in</p>
+  </div>
+</section>
+
+<script>
+// ── WHEEL ──
+var SEGS=[
+  {label:"Auto invoice + service sheet",color:"#1d6ff0",light:"rgba(29,111,240,0.18)",title:"Auto invoicing — with service sheet attached",body:"Job complete → invoice fires automatically → service sheet copied as attachment → email sent to customer. BigChange chains the automations: job done triggers invoice creation, attaches the completed job card, then fires the branded email. No manual step. The exact feature Commusoft promised on the upgrade but couldn't deliver.",points:["Invoice fires automatically on job completion","Completed service sheet attached — no manual step","Branded email template pre-populated and sent","Edit anything before it fires if you need to"]},
+  {label:"Boiler appliance records",color:"#7c3aed",light:"rgba(124,58,237,0.18)",title:"Appliance records — full boiler history per customer",body:"Every customer profile stores a full appliance log — boiler make, model, serial number, install date, guarantee period, and complete service history. When a customer calls, you see in seconds what they have, when it was installed, and whether it's under guarantee. Exactly what Peter showed from his Commusoft screen — built into BigChange.",points:["Make, model, serial number per appliance","Install date and guarantee period tracked","Full service history against each appliance","Instantly visible when customer calls in"]},
+  {label:"Annual service reminders",color:"#0891b2",light:"rgba(8,145,178,0.18)",title:"Service reminders — fully automated at 11 months",body:"Set a recurrence on every boiler service job. 11 months later, BigChange fires a branded email to the customer automatically — no one needs to be in the office. Message includes their name, appliance details, and last service date. Every annual contract, every customer, running in the background without a single manual action.",points:["11-month recurrence set once per job","Branded automated email with customer's details","No office action required — fully automated","Works for all service intervals, not just annual"]},
+  {label:"Online booking portal",color:"#d97706",light:"rgba(217,119,6,0.18)",title:"Online booking portal — customer self-serve",body:"Every customer gets a branded login to request jobs — boiler service, repair, installation, whatever you enable. They pick a preferred time, it lands in your unscheduled jobs pool, you drag it into the diary. A confirmation link lets the customer confirm themselves — turning the job green on your schedule. No more back-and-forth calls.",points:["Branded portal per customer — your logo","Customer requests job type and preferred time","Job lands in unscheduled pool — drag to diary","Confirmation link — customer confirms themselves"]},
+  {label:"Parts & Wolseley pricing",color:"#059669",light:"rgba(5,150,105,0.18)",title:"Parts pricing — Wolseley CSV import",body:"BigChange supports large price list imports via blueprint format — far beyond Commusoft's 4,000-line cap. Your monthly Wolseley CSV of 30,000 lines can be structured and imported in one go. Search parts by name or part number — cost and sell price pre-populated on the job. Live Wolseley integration can be confirmed in the follow-up.",points:["Blueprint import for large price lists","No 4,000-line limit — handles full Wolseley file","Search parts by number — cost and price auto-fill","Monthly update replaces previous file cleanly"]},
+  {label:"Deposit invoicing & Stripe",color:"#db2777",light:"rgba(219,39,119,0.18)",title:"Deposit invoicing — two-payment installs",body:"Quote accepted on a £4,000 boiler install. Raise a 50% deposit invoice linked to the job. Send a Stripe payment link — 1.7% + 20p per transaction, BigChange takes nothing. Job done, raise the final invoice from the same record. Both documents export to Quickbooks with the correct nominal codes. Clean two-payment workflow from quote to completion.",points:["Deposit invoice raised from the accepted quote","Stripe payment link sent — customer pays online","Final invoice raised on job completion","Both invoices export to Quickbooks automatically"]},
+  {label:"Quickbooks export",color:"#16a34a",light:"rgba(22,163,74,0.18)",title:"Quickbooks — two-click export",body:"Filter your invoices — all unsent, all sent and unpaid, whatever view you need. Click export, choose Quickbooks, and BigChange emails a CSV pre-formatted exactly how Quickbooks wants it. Push it in. Nominal codes and reference numbers all mapped correctly. One-way integration — clean, simple, no live sync needed.",points:["Filter invoices by status before exporting","Choose Quickbooks — CSV arrives by email","Nominal codes and references pre-mapped","Two clicks — no manual data entry in Quickbooks"]},
+  {label:"Vehicle checks & compliance",color:"#b45309",light:"rgba(180,83,9,0.18)",title:"Vehicle checks — photo proof, can't be skipped",body:"Vehicle check forces on login. But it's not a tick-box — each step requires a photo before moving on. Tires? Photo of every one. Washer fluid? Photo. Engineers can't blitz through it. They provide evidence, which means the check actually happens properly. Forced workflow means they can't see their jobs until it's complete.",points:["Forced on login — jobs invisible until done","Photo required at each step — can't skip","Mandatory questions block progress until answered","Full compliance record stored against each check"]}
+];
+
+(function(){
+  var cx=210,cy=210,oR=185,iR=70,n=SEGS.length,active=-1;
+  var svg=document.getElementById('wheel'),det=document.getElementById('wdetail'),wt=document.getElementById('wt'),wb=document.getElementById('wb');
+  function xy(a,r){return[cx+r*Math.cos(a),cy+r*Math.sin(a)];}
+  function path(i,exp){
+    var g=0.03,s=(i/n)*2*Math.PI-Math.PI/2+g,e=((i+1)/n)*2*Math.PI-Math.PI/2-g,OR=exp?oR+12:oR,IR=exp?iR-8:iR;
+    var a=xy(s,OR),b=xy(e,OR),c=xy(e,IR),d=xy(s,IR);
+    return'M'+a[0]+' '+a[1]+' A'+OR+' '+OR+' 0 0 1 '+b[0]+' '+b[1]+' L'+c[0]+' '+c[1]+' A'+IR+' '+IR+' 0 0 0 '+d[0]+' '+d[1]+'Z';
+  }
+  function lpos(i){var m=((i+0.5)/n)*2*Math.PI-Math.PI/2,r=(oR+iR)/2+4;return[cx+r*Math.cos(m),cy+r*Math.sin(m)];}
+  function wrap(t,max){var ws=t.split(' '),ls=[],l='';ws.forEach(function(w){if((l+' '+w).trim().length>max&&l){ls.push(l.trim());l=w;}else l=(l+' '+w).trim();});if(l)ls.push(l);return ls;}
+  function el(tag,at){var e=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.keys(at).forEach(function(k){e.setAttribute(k,at[k]);});return e;}
+  SEGS.forEach(function(seg,i){
+    var g=document.createElementNS('http://www.w3.org/2000/svg','g');g.style.cursor='pointer';
+    var p=el('path',{d:path(i,false),fill:seg.light,stroke:'rgba(255,255,255,0.07)','stroke-width':'1.5'});
+    p.id='s'+i;g.appendChild(p);
+    var lp=lpos(i),lines=wrap(seg.label,10),lh=12,sy=lp[1]-((lines.length-1)*lh)/2;
+    lines.forEach(function(line,li){
+      var t=el('text',{x:lp[0],y:sy+li*lh,'text-anchor':'middle','dominant-baseline':'middle','font-size':'10','font-weight':'700',fill:'rgba(255,255,255,0.9)'});
+      t.textContent=line;g.appendChild(t);
+    });
+    g.addEventListener('click',function(){
+      if(active===i){
+        active=-1;p.setAttribute('fill',seg.light);p.setAttribute('d',path(i,false));p.removeAttribute('filter');
+        wt.textContent='Click a segment to explore';wt.style.color='#7ab3f5';
+        wb.textContent='BigChange covers everything Pete\'s Plumbing needs — automated invoicing with service sheet attachments, online booking portal, boiler appliance records, Wolseley parts pricing, Quickbooks export, and annual service reminders. All included, no tiers.';
+        var ul=det.querySelector('ul');if(ul)ul.remove();det.style.borderColor='rgba(255,255,255,0.09)';return;
+      }
+      if(active>=0){var ps=SEGS[active],pp=document.getElementById('s'+active);pp.setAttribute('fill',ps.light);pp.setAttribute('d',path(active,false));pp.removeAttribute('filter');}
+      active=i;p.setAttribute('fill',seg.color);p.setAttribute('d',path(i,true));p.setAttribute('filter','url(#glow)');
+      wt.textContent=seg.title;wt.style.color=seg.color;wb.textContent=seg.body;
+      var oldUl=det.querySelector('ul');if(oldUl)oldUl.remove();
+      var ul=document.createElement('ul');ul.style.cssText='margin:0.5rem 0 0 1rem;padding:0;font-size:0.84rem;color:rgba(255,255,255,0.65);line-height:1.75;';
+      seg.points.forEach(function(pt){var li=document.createElement('li');li.textContent=pt;ul.appendChild(li);});
+      det.appendChild(ul);det.style.borderColor=seg.color;
+    });
+    svg.appendChild(g);
+  });
+  var c=el('circle',{cx:cx,cy:cy,r:iR-6,fill:'#1d6ff0'});svg.appendChild(c);
+  var t1=el('text',{x:cx,y:cy-10,'text-anchor':'middle','font-size':'13','font-weight':'800',fill:'#fff'});t1.textContent='BigChange';svg.appendChild(t1);
+  var t2=el('text',{x:cx,y:cy+9,'text-anchor':'middle','font-size':'9.5',fill:'rgba(255,255,255,0.55)'});t2.textContent='all-in-one platform';svg.appendChild(t2);
+})();
+
+function roiCalc(){
+  var e=+document.getElementById('engineers').value,j=+document.getElementById('jobs').value,v=+document.getElementById('jval').value;
+  document.getElementById('engOut').textContent=e;
+  document.getElementById('jobsOut').textContent=j;
+  document.getElementById('valOut').textContent='£'+v;
+  document.getElementById('rev').textContent='£'+Math.round(e*j*250*0.092*v).toLocaleString('en-GB');
+  document.getElementById('admin').textContent=Math.round(e*250*2*0.25).toLocaleString('en-GB')+' hrs';
+}
+roiCalc();
+
+function pCalc(){
+  var e=+document.getElementById('p-eng').value,d=+document.getElementById('p-dir').value;
+  document.getElementById('p-eng-out').textContent=e;
+  document.getElementById('p-dir-out').textContent=d;
+  document.getElementById('p-eng-label').textContent=e+' field engineer'+(e!==1?'s':'')+' @ £45/user';
+  document.getElementById('p-dir-label').textContent=d+' back-office user'+(d!==1?'s':'')+' @ £45/user';
+  var ec=e*45,dc=d*45,tot=ec+dc+150;
+  document.getElementById('p-eng-cost').textContent='£'+ec+'/mo';
+  document.getElementById('p-dir-cost').textContent='£'+dc+'/mo';
+  document.getElementById('p-total').textContent='~£'+tot.toLocaleString('en-GB')+'/mo';
+}
+pCalc();
+</script>
+</body>
+</html>
